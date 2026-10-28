@@ -1,4 +1,4 @@
-name: Build & Publish Docker Image
+name: CI
 
 env:
   REGISTRY: ghcr.io
@@ -7,14 +7,35 @@ env:
 on:
   push:
     branches: ['main']
+  pull_request:
 
 jobs:
-  build:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  publish:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -32,10 +53,7 @@ jobs:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
             type=sha,format=long
-            type=match,pattern=main
             type=raw,value=latest,enable={{is_default_branch}}
-          flavor: |
-            latest=auto
 
       - name: Build and push
         uses: docker/build-push-action@v5
