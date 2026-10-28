@@ -1,8 +1,11 @@
 .git
 .github
 .gitignore
-node_modules
+.idea
 .DS_Store
+node_modules
+dist
+test
 Dockerfile
 README.md
 LICENSE.md

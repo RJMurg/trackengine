@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfObjTrainMovements xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://api.irishrail.ie/realtime/">
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>MHIDE</LocationCode>
+    <LocationFullName>Malahide</LocationFullName>
+    <LocationOrder>1</LocationOrder>
+    <LocationType>O</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>00:00:00</ScheduledArrival>
+    <ScheduledDeparture>21:38:00</ScheduledDeparture>
+    <ExpectedArrival>00:00:00</ExpectedArrival>
+    <ExpectedDeparture>21:38:00</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>C</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>PMNCK</LocationCode>
+    <LocationFullName>Portmarnock</LocationFullName>
+    <LocationOrder>2</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>21:42:00</ScheduledArrival>
+    <ScheduledDeparture>21:42:30</ScheduledDeparture>
+    <ExpectedArrival>21:42:00</ExpectedArrival>
+    <ExpectedDeparture>21:42:30</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>N</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>GRGRD</LocationCode>
+    <LocationFullName>Clongriffin</LocationFullName>
+    <LocationOrder>3</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>21:44:30</ScheduledArrival>
+    <ScheduledDeparture>21:45:00</ScheduledDeparture>
+    <ExpectedArrival>21:44:30</ExpectedArrival>
+    <ExpectedDeparture>21:45:00</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>HWTHJ</LocationCode>
+    <LocationFullName>Howth Junction</LocationFullName>
+    <LocationOrder>4</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>21:47:00</ScheduledArrival>
+    <ScheduledDeparture>21:47:30</ScheduledDeparture>
+    <ExpectedArrival>21:47:00</ExpectedArrival>
+    <ExpectedDeparture>21:47:30</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>KBRCK</LocationCode>
+    <LocationFullName>Kilbarrack</LocationFullName>
+    <LocationOrder>5</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>21:49:00</ScheduledArrival>
+    <ScheduledDeparture>21:49:30</ScheduledDeparture>
+    <ExpectedArrival>21:49:00</ExpectedArrival>
+    <ExpectedDeparture>21:49:30</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>RAHNY</LocationCode>
+    <LocationFullName>Raheny</LocationFullName>
+    <LocationOrder>6</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>21:51:30</ScheduledArrival>
+    <ScheduledDeparture>21:52:00</ScheduledDeparture>
+    <ExpectedArrival>21:51:30</ExpectedArrival>
+    <ExpectedDeparture>21:52:00</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>HTOWN</LocationCode>
+    <LocationFullName>Harmonstown</LocationFullName>
+    <LocationOrder>7</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>21:53:30</ScheduledArrival>
+    <ScheduledDeparture>21:54:00</ScheduledDeparture>
+    <ExpectedArrival>21:53:30</ExpectedArrival>
+    <ExpectedDeparture>21:54:00</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>KLSTR</LocationCode>
+    <LocationFullName>Killester</LocationFullName>
+    <LocationOrder>8</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>21:55:30</ScheduledArrival>
+    <ScheduledDeparture>21:56:00</ScheduledDeparture>
+    <ExpectedArrival>21:55:30</ExpectedArrival>
+    <ExpectedDeparture>21:56:00</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>CTARF</LocationCode>
+    <LocationFullName>Clontarf Road</LocationFullName>
+    <LocationOrder>9</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>21:59:00</ScheduledArrival>
+    <ScheduledDeparture>21:59:30</ScheduledDeparture>
+    <ExpectedArrival>21:59:00</ExpectedArrival>
+    <ExpectedDeparture>21:59:30</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>EWALL</LocationCode>
+    <LocationFullName />
+    <LocationOrder>10</LocationOrder>
+    <LocationType>T</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:01:00</ScheduledArrival>
+    <ScheduledDeparture>22:01:00</ScheduledDeparture>
+    <ExpectedArrival>22:01:00</ExpectedArrival>
+    <ExpectedDeparture>22:01:00</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>SUBJN</LocationCode>
+    <LocationFullName />
+    <LocationOrder>11</LocationOrder>
+    <LocationType>T</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:01:30</ScheduledArrival>
+    <ScheduledDeparture>22:01:30</ScheduledDeparture>
+    <ExpectedArrival>22:01:30</ExpectedArrival>
+    <ExpectedDeparture>22:01:30</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>DC336</LocationCode>
+    <LocationFullName />
+    <LocationOrder>12</LocationOrder>
+    <LocationType>T</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:01:30</ScheduledArrival>
+    <ScheduledDeparture>22:01:30</ScheduledDeparture>
+    <ExpectedArrival>22:01:30</ExpectedArrival>
+    <ExpectedDeparture>22:01:30</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>DC343</LocationCode>
+    <LocationFullName />
+    <LocationOrder>13</LocationOrder>
+    <LocationType>T</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:02:00</ScheduledArrival>
+    <ScheduledDeparture>22:02:00</ScheduledDeparture>
+    <ExpectedArrival>22:02:00</ExpectedArrival>
+    <ExpectedDeparture>22:02:00</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>CNLLY</LocationCode>
+    <LocationFullName>Dublin Connolly</LocationFullName>
+    <LocationOrder>14</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:04:00</ScheduledArrival>
+    <ScheduledDeparture>22:05:00</ScheduledDeparture>
+    <ExpectedArrival>22:04:00</ExpectedArrival>
+    <ExpectedDeparture>22:05:00</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>TARA</LocationCode>
+    <LocationFullName>Tara Street</LocationFullName>
+    <LocationOrder>15</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:07:00</ScheduledArrival>
+    <ScheduledDeparture>22:08:00</ScheduledDeparture>
+    <ExpectedArrival>22:07:00</ExpectedArrival>
+    <ExpectedDeparture>22:08:00</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>PERSE</LocationCode>
+    <LocationFullName>Dublin Pearse</LocationFullName>
+    <LocationOrder>16</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:09:00</ScheduledArrival>
+    <ScheduledDeparture>22:10:00</ScheduledDeparture>
+    <ExpectedArrival>22:09:00</ExpectedArrival>
+    <ExpectedDeparture>22:10:00</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>PERSE</LocationCode>
+    <LocationFullName>Dublin Pearse</LocationFullName>
+    <LocationOrder>17</LocationOrder>
+    <LocationType>T</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:10:30</ScheduledArrival>
+    <ScheduledDeparture>22:10:30</ScheduledDeparture>
+    <ExpectedArrival>22:10:30</ExpectedArrival>
+    <ExpectedDeparture>22:10:30</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>GCDK</LocationCode>
+    <LocationFullName>Grand Canal Dock</LocationFullName>
+    <LocationOrder>18</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:11:30</ScheduledArrival>
+    <ScheduledDeparture>22:12:30</ScheduledDeparture>
+    <ExpectedArrival>22:11:30</ExpectedArrival>
+    <ExpectedDeparture>22:12:30</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>LDWNE</LocationCode>
+    <LocationFullName>Lansdowne Road</LocationFullName>
+    <LocationOrder>19</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:14:30</ScheduledArrival>
+    <ScheduledDeparture>22:15:00</ScheduledDeparture>
+    <ExpectedArrival>22:14:30</ExpectedArrival>
+    <ExpectedDeparture>22:15:00</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>SMONT</LocationCode>
+    <LocationFullName>Sandymount</LocationFullName>
+    <LocationOrder>20</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:16:30</ScheduledArrival>
+    <ScheduledDeparture>22:17:00</ScheduledDeparture>
+    <ExpectedArrival>22:16:30</ExpectedArrival>
+    <ExpectedDeparture>22:17:00</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>SIDNY</LocationCode>
+    <LocationFullName>Sydney Parade</LocationFullName>
+    <LocationOrder>21</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:19:00</ScheduledArrival>
+    <ScheduledDeparture>22:19:30</ScheduledDeparture>
+    <ExpectedArrival>22:19:00</ExpectedArrival>
+    <ExpectedDeparture>22:19:30</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>BTSTN</LocationCode>
+    <LocationFullName>Booterstown</LocationFullName>
+    <LocationOrder>22</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:21:30</ScheduledArrival>
+    <ScheduledDeparture>22:22:00</ScheduledDeparture>
+    <ExpectedArrival>22:21:30</ExpectedArrival>
+    <ExpectedDeparture>22:22:00</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>BROCK</LocationCode>
+    <LocationFullName>Blackrock</LocationFullName>
+    <LocationOrder>23</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:24:00</ScheduledArrival>
+    <ScheduledDeparture>22:24:30</ScheduledDeparture>
+    <ExpectedArrival>22:24:00</ExpectedArrival>
+    <ExpectedDeparture>22:24:30</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>SEAPT</LocationCode>
+    <LocationFullName>Seapoint</LocationFullName>
+    <LocationOrder>24</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:26:00</ScheduledArrival>
+    <ScheduledDeparture>22:26:30</ScheduledDeparture>
+    <ExpectedArrival>22:26:00</ExpectedArrival>
+    <ExpectedDeparture>22:26:30</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>SHILL</LocationCode>
+    <LocationFullName>Salthill and Monkstown</LocationFullName>
+    <LocationOrder>25</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:28:00</ScheduledArrival>
+    <ScheduledDeparture>22:28:30</ScheduledDeparture>
+    <ExpectedArrival>22:28:00</ExpectedArrival>
+    <ExpectedDeparture>22:28:30</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>DLERY</LocationCode>
+    <LocationFullName>Dun Laoghaire</LocationFullName>
+    <LocationOrder>26</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:30:30</ScheduledArrival>
+    <ScheduledDeparture>22:31:00</ScheduledDeparture>
+    <ExpectedArrival>22:30:30</ExpectedArrival>
+    <ExpectedDeparture>22:31:00</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>SCOVE</LocationCode>
+    <LocationFullName>Sandycove</LocationFullName>
+    <LocationOrder>27</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:33:30</ScheduledArrival>
+    <ScheduledDeparture>22:34:00</ScheduledDeparture>
+    <ExpectedArrival>22:33:30</ExpectedArrival>
+    <ExpectedDeparture>22:34:00</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>GLGRY</LocationCode>
+    <LocationFullName>Glenageary</LocationFullName>
+    <LocationOrder>28</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:35:30</ScheduledArrival>
+    <ScheduledDeparture>22:36:00</ScheduledDeparture>
+    <ExpectedArrival>22:35:30</ExpectedArrival>
+    <ExpectedDeparture>22:36:00</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>DLKEY</LocationCode>
+    <LocationFullName>Dalkey</LocationFullName>
+    <LocationOrder>29</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:38:30</ScheduledArrival>
+    <ScheduledDeparture>22:39:00</ScheduledDeparture>
+    <ExpectedArrival>22:38:30</ExpectedArrival>
+    <ExpectedDeparture>22:39:00</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>KILNY</LocationCode>
+    <LocationFullName>Killiney</LocationFullName>
+    <LocationOrder>30</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:43:00</ScheduledArrival>
+    <ScheduledDeparture>22:43:30</ScheduledDeparture>
+    <ExpectedArrival>22:43:00</ExpectedArrival>
+    <ExpectedDeparture>22:43:30</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>SKILL</LocationCode>
+    <LocationFullName>Shankill</LocationFullName>
+    <LocationOrder>31</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:46:00</ScheduledArrival>
+    <ScheduledDeparture>22:46:30</ScheduledDeparture>
+    <ExpectedArrival>22:46:00</ExpectedArrival>
+    <ExpectedDeparture>22:46:30</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>WBROK</LocationCode>
+    <LocationFullName>Woodbrook</LocationFullName>
+    <LocationOrder>32</LocationOrder>
+    <LocationType>S</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:49:00</ScheduledArrival>
+    <ScheduledDeparture>22:49:30</ScheduledDeparture>
+    <ExpectedArrival>22:49:00</ExpectedArrival>
+    <ExpectedDeparture>22:49:30</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+  <objTrainMovements>
+    <TrainCode>E260 </TrainCode>
+    <TrainDate>28 Oct 2026</TrainDate>
+    <LocationCode>BRAY</LocationCode>
+    <LocationFullName>Bray</LocationFullName>
+    <LocationOrder>33</LocationOrder>
+    <LocationType>D</LocationType>
+    <TrainOrigin>Malahide</TrainOrigin>
+    <TrainDestination>Bray</TrainDestination>
+    <ScheduledArrival>22:56:00</ScheduledArrival>
+    <ScheduledDeparture>00:00:00</ScheduledDeparture>
+    <ExpectedArrival>22:56:00</ExpectedArrival>
+    <ExpectedDeparture>00:00:00</ExpectedDeparture>
+    <Arrival />
+    <Departure />
+    <AutoArrival />
+    <AutoDepart />
+    <StopType>-</StopType>
+  </objTrainMovements>
+</ArrayOfObjTrainMovements>

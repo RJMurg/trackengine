@@ -1,19 +1,29 @@
 {
-  "name": "tracksmith",
-  "version": "1.0.0",
-  "description": "A RESTful API for the Irish Rail API",
-  "main": "index.js",
+  "name": "trackengine",
+  "version": "2.0.0",
+  "description": "A JSON REST API for the Irish Rail realtime API",
+  "type": "module",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node index.js",
-    "dev": "nodemon index.js"
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "dev": "node --watch src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.ts\""
   },
   "author": "IrishTnT",
   "license": "ISC",
   "dependencies": {
-    "axios": "^1.4.0",
-    "express": "^4.18.2",
-    "nodemon": "^3.0.1",
-    "xml-js": "^1.6.11"
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.1",
+    "fast-xml-parser": "^5.11.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.2",
+    "typescript": "^7.0.2"
   }
 }
