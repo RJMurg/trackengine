@@ -14,8 +14,18 @@ npm run build && npm start
 Or with Docker:
 
 ```sh
-docker run -p 3555:3555 ghcr.io/<owner>/trackengine:latest
+docker run -p 3555:3555 <registry>/rjmurg/trackengine:latest
 ```
+
+### Releases
+
+Pushing a tag (e.g. `2.0.0`) runs the tests, then builds the image and pushes it to Zot. The image is tagged with the version, `major.minor`, the commit SHA and `latest`. It's signed with cosign, and its provenance and SBOM are attached. Check the signature with:
+
+```sh
+cosign verify --key deploy/cosign.pub --insecure-ignore-tlog <registry>/rjmurg/trackengine:<tag>
+```
+
+The workflow needs the `ZOT_REGISTRY`, `ZOT_USER`, `ZOT_PASSWORD`, `COSIGN_PRIVATE_KEY` and `COSIGN_PASSWORD` secrets.
 
 Requires Node 22.18+ (24 recommended).
 

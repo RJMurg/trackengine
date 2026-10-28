@@ -1,0 +1,57 @@
+name: 'Check - Typecheck, Test & Build'
+
+on:
+  pull_request:
+
+jobs:
+  check-unit:
+    name: Typecheck, test and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+      - name: Install dependencies
+        id: install
+        run: npm ci
+      - name: Typecheck
+        id: typecheck
+        run: npm run typecheck
+      - name: Run tests
+        id: test
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee test-output.log
+      - name: Build
+        id: build
+        run: npm run build
+      - name: Write job summary
+        if: always()
+        env:
+          INSTALL: ${{ steps.install.outcome }}
+          TYPECHECK: ${{ steps.typecheck.outcome }}
+          TEST: ${{ steps.test.outcome }}
+          BUILD: ${{ steps.build.outcome }}
+        run: |
+          icon() { case "$1" in success) echo '✅' ;; failure) echo '❌' ;; cancelled) echo '🚫' ;; *) echo '⏭️' ;; esac; }
+          {
+            echo '## Typecheck, tests and build'
+            echo
+            echo '| Step | Result |'
+            echo '| --- | --- |'
+            echo "| Install dependencies | $(icon "$INSTALL") $INSTALL |"
+            echo "| Typecheck | $(icon "$TYPECHECK") $TYPECHECK |"
+            echo "| Run tests | $(icon "$TEST") $TEST |"
+            echo "| Build | $(icon "$BUILD") $BUILD |"
+            if [ -f test-output.log ] && [ "$TEST" = failure ]; then
+              echo
+              echo '<details><summary>Test output (last 100 lines)</summary>'
+              echo
+              echo '```'
+              tail -n 100 test-output.log | sed 's/\x1b\[[0-9;]*m//g'
+              echo '```'
+              echo
+              echo '</details>'
+            fi
+          } >> "$FORGEJO_STEP_SUMMARY"
