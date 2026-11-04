@@ -1,0 +1,1443 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "TrackEngine",
+    "version": "3.0.0",
+    "description": "A JSON REST API for the Irish Rail realtime API. Times are Irish local time, dates are YYYY-MM-DD."
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "This API schema",
+        "tags": [
+          "Other"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "An OpenAPI 3.1 document"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "summary": "Liveness check that doesn't call Irish Rail and isn't rate limited",
+        "tags": [
+          "Other"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stations": {
+      "get": {
+        "summary": "All stations",
+        "tags": [
+          "Stations"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "stations"
+                  ],
+                  "properties": {
+                    "stations": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Station"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamError"
+          },
+          "504": {
+            "$ref": "#/components/responses/UpstreamTimeout"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/stations/type/{stationType}": {
+      "get": {
+        "summary": "Stations of one type",
+        "tags": [
+          "Stations"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "stations"
+                  ],
+                  "properties": {
+                    "stations": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Station"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamError"
+          },
+          "504": {
+            "$ref": "#/components/responses/UpstreamTimeout"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationType",
+            "in": "path",
+            "required": true,
+            "description": "all/a, mainline/main/m, suburban/sub/s or dart/d",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/stations/code/{stationCode}": {
+      "get": {
+        "summary": "Trains due at a station in the next 90 minutes",
+        "tags": [
+          "Stations"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "station"
+                  ],
+                  "properties": {
+                    "station": {
+                      "$ref": "#/components/schemas/StationBoard"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamError"
+          },
+          "504": {
+            "$ref": "#/components/responses/UpstreamTimeout"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationCode",
+            "in": "path",
+            "required": true,
+            "description": "Station code, case-insensitive",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/stations/code/{stationCode}/{time}": {
+      "get": {
+        "summary": "Trains due at a station in the next 1-90 minutes",
+        "tags": [
+          "Stations"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "station"
+                  ],
+                  "properties": {
+                    "station": {
+                      "$ref": "#/components/schemas/StationBoard"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamError"
+          },
+          "504": {
+            "$ref": "#/components/responses/UpstreamTimeout"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationCode",
+            "in": "path",
+            "required": true,
+            "description": "Station code, case-insensitive",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "time",
+            "in": "path",
+            "required": true,
+            "description": "Minutes ahead",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 90
+            }
+          }
+        ]
+      }
+    },
+    "/stations/name/{stationName}": {
+      "get": {
+        "summary": "Trains due at a station in the next 90 minutes, by name or alias",
+        "tags": [
+          "Stations"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "station"
+                  ],
+                  "properties": {
+                    "station": {
+                      "$ref": "#/components/schemas/StationBoard"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamError"
+          },
+          "504": {
+            "$ref": "#/components/responses/UpstreamTimeout"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationName",
+            "in": "path",
+            "required": true,
+            "description": "Station name or alias",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/stations/name/{stationName}/{time}": {
+      "get": {
+        "summary": "Trains due at a station in the next 1-90 minutes, by name or alias",
+        "tags": [
+          "Stations"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "station"
+                  ],
+                  "properties": {
+                    "station": {
+                      "$ref": "#/components/schemas/StationBoard"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamError"
+          },
+          "504": {
+            "$ref": "#/components/responses/UpstreamTimeout"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationName",
+            "in": "path",
+            "required": true,
+            "description": "Station name or alias",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "time",
+            "in": "path",
+            "required": true,
+            "description": "Minutes ahead",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 90
+            }
+          }
+        ]
+      }
+    },
+    "/stations/filter/{text}": {
+      "get": {
+        "summary": "Search stations by name",
+        "tags": [
+          "Stations"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "stations"
+                  ],
+                  "properties": {
+                    "stations": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/StationSearchResult"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamError"
+          },
+          "504": {
+            "$ref": "#/components/responses/UpstreamTimeout"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "path",
+            "required": true,
+            "description": "Search text",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/stations/info/{stationCode}": {
+      "get": {
+        "summary": "Station details, its types, and a summary of the next 90 minutes",
+        "tags": [
+          "Stations"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "station"
+                  ],
+                  "properties": {
+                    "station": {
+                      "$ref": "#/components/schemas/StationInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamError"
+          },
+          "504": {
+            "$ref": "#/components/responses/UpstreamTimeout"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "parameters": [
+          {
+            "name": "stationCode",
+            "in": "path",
+            "required": true,
+            "description": "Station code, case-insensitive",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/trains": {
+      "get": {
+        "summary": "All trains currently on the network",
+        "tags": [
+          "Trains"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "trains"
+                  ],
+                  "properties": {
+                    "trains": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Train"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamError"
+          },
+          "504": {
+            "$ref": "#/components/responses/UpstreamTimeout"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/trains/id/{id}": {
+      "get": {
+        "summary": "One current train by code",
+        "tags": [
+          "Trains"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "train"
+                  ],
+                  "properties": {
+                    "train": {
+                      "$ref": "#/components/schemas/Train"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamError"
+          },
+          "504": {
+            "$ref": "#/components/responses/UpstreamTimeout"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Train code",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/trains/type/{type}": {
+      "get": {
+        "summary": "Current trains of one type",
+        "tags": [
+          "Trains"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "trains"
+                  ],
+                  "properties": {
+                    "trains": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Train"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamError"
+          },
+          "504": {
+            "$ref": "#/components/responses/UpstreamTimeout"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "description": "all/a, mainline/main/m, suburban/sub/s or dart/d",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/trains/routes": {
+      "get": {
+        "summary": "Current trains grouped by origin, destination and direction",
+        "tags": [
+          "Trains"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "routes"
+                  ],
+                  "properties": {
+                    "routes": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Route"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamError"
+          },
+          "504": {
+            "$ref": "#/components/responses/UpstreamTimeout"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/trains/history/{id}/{date}": {
+      "get": {
+        "summary": "Every stop of a train on a date, including timing points",
+        "tags": [
+          "Trains"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "train"
+                  ],
+                  "properties": {
+                    "train": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/TrainStop"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamError"
+          },
+          "504": {
+            "$ref": "#/components/responses/UpstreamTimeout"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Train code",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "path",
+            "required": true,
+            "description": "DD-MM-YYYY or YYYY-MM-DD",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/trains/history/{id}/{date}/{type}": {
+      "get": {
+        "summary": "Every stop of a train on a date",
+        "tags": [
+          "Trains"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "train"
+                  ],
+                  "properties": {
+                    "train": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/TrainStop"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamError"
+          },
+          "504": {
+            "$ref": "#/components/responses/UpstreamTimeout"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Train code",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "path",
+            "required": true,
+            "description": "DD-MM-YYYY or YYYY-MM-DD",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "description": "all includes timing points, stops leaves them out",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "a",
+                "stops",
+                "s"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/other/status": {
+      "get": {
+        "summary": "Measures Irish Rail API latency",
+        "tags": [
+          "Other"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "upstream",
+                    "delayMs",
+                    "timestamp"
+                  ],
+                  "properties": {
+                    "upstream": {
+                      "type": "string",
+                      "enum": [
+                        "ok",
+                        "slow"
+                      ]
+                    },
+                    "delayMs": {
+                      "type": "integer"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Irish Rail is down",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/other/network": {
+      "get": {
+        "summary": "Station and train counts, and the average delay of running trains",
+        "tags": [
+          "Other"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "stations",
+                    "trains",
+                    "running",
+                    "averageDelay"
+                  ],
+                  "properties": {
+                    "stations": {
+                      "type": "integer"
+                    },
+                    "trains": {
+                      "type": "integer"
+                    },
+                    "running": {
+                      "type": "integer"
+                    },
+                    "averageDelay": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamError"
+          },
+          "504": {
+            "$ref": "#/components/responses/UpstreamTimeout"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "message",
+          "status"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          }
+        }
+      },
+      "Station": {
+        "type": "object",
+        "required": [
+          "name",
+          "code",
+          "id",
+          "alias",
+          "latitude",
+          "longitude"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "alias": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          }
+        }
+      },
+      "StationSearchResult": {
+        "type": "object",
+        "required": [
+          "stationName",
+          "stationCode"
+        ],
+        "properties": {
+          "stationName": {
+            "type": "string"
+          },
+          "stationCode": {
+            "type": "string"
+          }
+        }
+      },
+      "StationTrain": {
+        "type": "object",
+        "required": [
+          "trainCode",
+          "trainDate",
+          "origin",
+          "destination",
+          "originTime",
+          "destinationTime",
+          "status",
+          "lastLocation",
+          "dueIn",
+          "late",
+          "direction",
+          "trainType",
+          "locationType"
+        ],
+        "properties": {
+          "trainCode": {
+            "type": "string"
+          },
+          "trainDate": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "origin": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "originTime": {
+            "type": "string"
+          },
+          "destinationTime": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "lastLocation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dueIn": {
+            "type": "integer"
+          },
+          "late": {
+            "type": "integer"
+          },
+          "direction": {
+            "type": "string"
+          },
+          "trainType": {
+            "type": "string"
+          },
+          "locationType": {
+            "type": "string"
+          },
+          "expectedArrival": {
+            "type": "string"
+          },
+          "scheduledArrival": {
+            "type": "string"
+          },
+          "expectedDeparture": {
+            "type": "string"
+          },
+          "scheduledDeparture": {
+            "type": "string"
+          }
+        }
+      },
+      "StationBoard": {
+        "type": "object",
+        "required": [
+          "stationName",
+          "stationCode",
+          "trains"
+        ],
+        "properties": {
+          "stationName": {
+            "type": "string"
+          },
+          "stationCode": {
+            "type": "string"
+          },
+          "trains": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StationTrain"
+            }
+          }
+        }
+      },
+      "StationInfo": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Station"
+          },
+          {
+            "type": "object",
+            "required": [
+              "types",
+              "next90Minutes"
+            ],
+            "properties": {
+              "types": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "next90Minutes": {
+                "type": "object",
+                "required": [
+                  "trains",
+                  "averageLate",
+                  "nextTrain"
+                ],
+                "properties": {
+                  "trains": {
+                    "type": "integer"
+                  },
+                  "averageLate": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "nextTrain": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/StationTrain"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Train": {
+        "type": "object",
+        "required": [
+          "trainCode",
+          "trainDate",
+          "direction",
+          "currentStatus",
+          "origin",
+          "destination",
+          "originTime",
+          "latitude",
+          "longitude",
+          "publicMessage"
+        ],
+        "properties": {
+          "trainCode": {
+            "type": "string"
+          },
+          "trainDate": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "direction": {
+            "type": "string"
+          },
+          "currentStatus": {
+            "type": "string",
+            "description": "Running, Not running or Terminated"
+          },
+          "origin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "originTime": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "late": {
+            "type": "integer"
+          },
+          "destinationTime": {
+            "type": "string"
+          },
+          "currentMessage": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "publicMessage": {
+            "type": "string"
+          }
+        }
+      },
+      "TrainStop": {
+        "type": "object",
+        "required": [
+          "locationCode",
+          "locationFullName",
+          "locationOrder",
+          "locationType",
+          "origin",
+          "destination",
+          "stopType"
+        ],
+        "properties": {
+          "locationCode": {
+            "type": "string"
+          },
+          "locationFullName": {
+            "type": "string"
+          },
+          "locationOrder": {
+            "type": "integer"
+          },
+          "locationType": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "stopType": {
+            "type": "string",
+            "enum": [
+              "Past",
+              "Current",
+              "Next",
+              "Future"
+            ]
+          },
+          "scheduledArrival": {
+            "type": "string"
+          },
+          "expectedArrival": {
+            "type": "string"
+          },
+          "scheduledDeparture": {
+            "type": "string"
+          },
+          "expectedDeparture": {
+            "type": "string"
+          },
+          "arrival": {
+            "type": "string"
+          },
+          "departure": {
+            "type": "string"
+          },
+          "autoArrival": {
+            "type": "boolean"
+          },
+          "autoDepart": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Route": {
+        "type": "object",
+        "required": [
+          "origin",
+          "destination",
+          "direction",
+          "amount"
+        ],
+        "properties": {
+          "origin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "direction": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "responses": {
+      "UpstreamError": {
+        "description": "Irish Rail failed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "UpstreamTimeout": {
+        "description": "Irish Rail timed out",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Too many requests",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,4 +1,3 @@
-node_modules
-dist
+/trackengine
 .idea
 .DS_Store

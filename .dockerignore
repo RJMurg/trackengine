@@ -3,12 +3,11 @@
 .gitignore
 .idea
 .DS_Store
-node_modules
-dist
-test
 Dockerfile
 README.md
 LICENSE.md
 tracksmith.png
 .forgejo
 deploy
+**/*_test.go
+**/testdata

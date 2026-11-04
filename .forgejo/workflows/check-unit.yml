@@ -1,48 +1,53 @@
-name: 'Check - Typecheck, Test & Build'
+name: 'Check - Lint, Test & Build'
 
 on:
   pull_request:
 
 jobs:
   check-unit:
-    name: Typecheck, test and build
+    name: Lint, test and build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-go@v5
         with:
-          node-version: '24.x'
-      - name: Install dependencies
-        id: install
-        run: npm ci
-      - name: Typecheck
-        id: typecheck
-        run: npm run typecheck
+          go-version-file: go.mod
+      - name: Check formatting
+        id: format
+        run: test -z "$(gofmt -l . | tee /dev/stderr)"
+      - name: Vet
+        id: vet
+        run: go vet ./...
       - name: Run tests
         id: test
         run: |
           set -o pipefail
-          npm test 2>&1 | tee test-output.log
+          go test -race ./... 2>&1 | tee test-output.log
+      - name: Check for vulnerabilities
+        id: vulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 ./...
       - name: Build
         id: build
-        run: npm run build
+        run: go build ./...
       - name: Write job summary
         if: always()
         env:
-          INSTALL: ${{ steps.install.outcome }}
-          TYPECHECK: ${{ steps.typecheck.outcome }}
+          FORMAT: ${{ steps.format.outcome }}
+          VET: ${{ steps.vet.outcome }}
           TEST: ${{ steps.test.outcome }}
+          VULNCHECK: ${{ steps.vulncheck.outcome }}
           BUILD: ${{ steps.build.outcome }}
         run: |
           icon() { case "$1" in success) echo '✅' ;; failure) echo '❌' ;; cancelled) echo '🚫' ;; *) echo '⏭️' ;; esac; }
           {
-            echo '## Typecheck, tests and build'
+            echo '## Lint, tests and build'
             echo
             echo '| Step | Result |'
             echo '| --- | --- |'
-            echo "| Install dependencies | $(icon "$INSTALL") $INSTALL |"
-            echo "| Typecheck | $(icon "$TYPECHECK") $TYPECHECK |"
+            echo "| Formatting | $(icon "$FORMAT") $FORMAT |"
+            echo "| Vet | $(icon "$VET") $VET |"
             echo "| Run tests | $(icon "$TEST") $TEST |"
+            echo "| Vulnerabilities | $(icon "$VULNCHECK") $VULNCHECK |"
             echo "| Build | $(icon "$BUILD") $BUILD |"
             if [ -f test-output.log ] && [ "$TEST" = failure ]; then
               echo

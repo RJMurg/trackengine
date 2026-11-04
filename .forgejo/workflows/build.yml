@@ -15,12 +15,11 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-go@v5
         with:
-          node-version: '24.x'
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
+          go-version-file: go.mod
+      - run: go vet ./...
+      - run: go test -race ./...
 
   build:
     needs: test

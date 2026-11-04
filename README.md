@@ -5,10 +5,9 @@ TrackEngine is a REST API that turns the XML [Irish Rail realtime API](http://ap
 ## Running
 
 ```sh
-npm install
-npm run dev        # watch mode, runs the TypeScript directly
-npm test           # typecheck with `npm run typecheck`
-npm run build && npm start
+go run ./cmd/trackengine
+go test -race ./...
+go build -o trackengine ./cmd/trackengine
 ```
 
 Or with Docker:
@@ -27,22 +26,22 @@ cosign verify --key deploy/cosign.pub --insecure-ignore-tlog <registry>/rjmurg/t
 
 The workflow needs the `ZOT_REGISTRY`, `ZOT_USER`, `ZOT_PASSWORD`, `COSIGN_PRIVATE_KEY` and `COSIGN_PASSWORD` secrets.
 
-Requires Node 22.18+ (24 recommended).
+Requires Go 1.27+.
 
 ### Configuration
 
-| Variable                | Default | Description                                                            |
-| ----------------------- | ------- | ---------------------------------------------------------------------- |
-| `PORT`                  | `3555`  | Port to listen on                                                      |
-| `RATE_LIMIT_PER_MINUTE` | `120`   | Requests per minute per IP. `0` disables rate limiting                 |
-| `TRUST_PROXY`           | `false` | Express `trust proxy` setting (e.g. `1`) so rate limiting sees real IPs |
-| `UPSTREAM_TIMEOUT_MS`   | `10000` | Timeout for calls to the Irish Rail API                                |
+| Variable                | Default | Description                                                                         |
+| ----------------------- | ------- | ----------------------------------------------------------------------------------- |
+| `PORT`                  | `3555`  | Port to listen on                                                                   |
+| `RATE_LIMIT_PER_MINUTE` | `120`   | Requests per minute per IP. `0` disables rate limiting                              |
+| `TRUST_PROXY`           | `false` | Number of proxies in front of TrackEngine (e.g. `1`), so rate limiting sees real IPs |
+| `UPSTREAM_TIMEOUT_MS`   | `10000` | Timeout for calls to the Irish Rail API                                             |
 
 ## API
 
-All endpoints are `GET`. `POST` still works for backwards compatibility but is deprecated and responds with a `Deprecation` header.
+All endpoints are `GET`. `GET /` returns the [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0) schema of the whole API. Paths are matched exactly, including case and trailing slashes.
 
-Errors look like `{ "message": "Station not found", "status": 404 }`. Upstream failures return `502` (or `504` on timeout).
+Errors look like `{ "message": "Station not found", "status": 404 }`. Upstream failures, including responses from Irish Rail that aren't valid, return `502` (or `504` on timeout).
 
 Times are Irish local time (`HH:MM`, or `HH:MM:SS` in train history). Dates are `YYYY-MM-DD`.
 
@@ -136,6 +135,7 @@ In train history, each stop's `stopType` is `Past`, `Current`, `Next` or `Future
 | ----------------- | ----------------------------------------------------------------------------------- |
 | `/other/status`   | Measures Irish Rail API latency: `ok`, `slow` (over 1s), or `503` when it's down     |
 | `/other/network`  | Station and train counts, and the average delay of running trains                   |
+| `/`               | This API's OpenAPI schema                                                           |
 | `/healthz`        | Liveness check that doesn't call Irish Rail and isn't rate limited                 |
 
 ## Caching
@@ -149,4 +149,6 @@ Responses from Irish Rail are cached in memory:
 | Live trains and boards   | 20 seconds |
 | Train history            | 1 minute   |
 
-Concurrent requests share one upstream call.
+Concurrent requests share one upstream call, and failures aren't cached.
+
+Station lists and live trains are refreshed in the background every 20 seconds as needed, so requests don't wait on Irish Rail. Polling starts with the server and pauses after 5 minutes without a request for that data; the next request waits for fresh data and resumes it. If a refresh fails, the last good data is served for another minute before clients see the failure.

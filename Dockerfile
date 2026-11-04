@@ -1,29 +1,22 @@
-FROM node:24-alpine AS build
+FROM golang:1.27-alpine AS build
 
 WORKDIR /usr/src/app
 
-COPY package*.json ./
-RUN npm ci
+COPY go.mod go.sum ./
+RUN go mod download
 
-COPY tsconfig*.json ./
-COPY src ./src
-RUN npm run build
+COPY cmd ./cmd
+COPY internal ./internal
+RUN CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o /trackengine ./cmd/trackengine
 
 
-FROM node:24-alpine
+FROM gcr.io/distroless/static-debian12:nonroot
 
-ENV NODE_ENV=production
-WORKDIR /usr/src/app
+COPY --from=build /trackengine /trackengine
 
-COPY package*.json ./
-RUN npm ci --omit=dev && npm cache clean --force
-
-COPY --from=build /usr/src/app/dist ./dist
-
-USER node
 EXPOSE 3555
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s \
-    CMD node -e "fetch('http://127.0.0.1:' + (process.env.PORT || 3555) + '/healthz').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+    CMD ["/trackengine", "healthcheck"]
 
-CMD ["node", "dist/index.js"]
+ENTRYPOINT ["/trackengine"]
