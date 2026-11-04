@@ -5,6 +5,11 @@
     "version": "3.0.0",
     "description": "A JSON REST API for the Irish Rail realtime API. Times are Irish local time, dates are YYYY-MM-DD."
   },
+  "servers": [
+    {
+      "url": "https://api.murga.cloud/trackengine"
+    }
+  ],
   "paths": {
     "/": {
       "get": {

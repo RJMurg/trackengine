@@ -105,13 +105,18 @@ type testServer struct {
 
 func start(t *testing.T, rateLimit int) *testServer {
 	t.Helper()
+	return startWith(t, Options{RateLimitPerMinute: rateLimit})
+}
+
+func startWith(t *testing.T, options Options) *testServer {
+	t.Helper()
 
 	fake := &fakeUpstream{t: t}
 	upstream := httptest.NewServer(fake)
 	t.Cleanup(upstream.Close)
 
-	handler := New(Options{Client: irishrail.New(irishrail.Options{BaseURL: upstream.URL + "/"}), RateLimitPerMinute: rateLimit})
-	server := httptest.NewServer(handler)
+	options.Client = irishrail.New(irishrail.Options{BaseURL: upstream.URL + "/"})
+	server := httptest.NewServer(New(options))
 	t.Cleanup(server.Close)
 
 	return &testServer{fake, server.URL}
@@ -216,6 +221,38 @@ func TestRootServesTheSchema(t *testing.T) {
 	got := start(t, 0).get(t, "/")
 	if got.status != http.StatusOK || got.body["openapi"] != "3.1.0" {
 		t.Fatalf("got %d %.100s", got.status, got.raw)
+	}
+}
+
+func TestServesUnderTheBasePath(t *testing.T) {
+	server := startWith(t, Options{BasePath: "/trackengine", RateLimitPerMinute: 100})
+
+	for _, path := range []string{"/trackengine", "/trackengine/", "/"} {
+		if got := server.get(t, path); got.status != http.StatusOK || got.body["openapi"] != "3.1.0" {
+			t.Errorf("%s: got %d %.100s", path, got.status, got.raw)
+		}
+	}
+
+	for _, path := range []string{
+		"/trackengine/stations/code/CNLLY",
+		"/trackengine/stations/name/Dublin%20Connolly",
+		"/trackengine/stations/filter/a%2Fb",
+		"/stations/code/CNLLY",
+	} {
+		if got := server.get(t, path); got.status != http.StatusOK {
+			t.Errorf("%s: got %d %.100s", path, got.status, got.raw)
+		}
+	}
+
+	for _, path := range []string{"/trackengine/healthz", "/healthz"} {
+		got := server.get(t, path)
+		if got.status != http.StatusOK || got.headers.Get("RateLimit") != "" {
+			t.Errorf("%s: got %d, RateLimit %q", path, got.status, got.headers.Get("RateLimit"))
+		}
+	}
+
+	if got := server.get(t, "/trackengineering"); got.status != http.StatusNotFound {
+		t.Errorf("got %d", got.status)
 	}
 }
 

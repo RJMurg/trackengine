@@ -30,6 +30,8 @@ type Options struct {
 	RateLimitPerMinute int
 	// Number of proxies in front of us, so rate limiting sees real IPs
 	TrustProxyHops int
+	// Path the proxy mounts us at, which it forwards unchanged, e.g. /trackengine
+	BasePath string
 	// Upstream latency above which /other/status reports 'slow'; defaults to 1s
 	SlowThreshold time.Duration
 }
@@ -96,7 +98,31 @@ func build(options Options) (http.Handler, []string) {
 	})
 	root.Handle("/", limited)
 
-	return recoverPanics(root), s.routes
+	return recoverPanics(mountAt(options.BasePath, root)), s.routes
+}
+
+// mountAt serves next under base as well as at the root, so the container's
+// healthcheck and local requests don't need to know about the proxy.
+func mountAt(base string, next http.Handler) http.Handler {
+	if base == "" {
+		return next
+	}
+
+	stripped := http.StripPrefix(base, next)
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch {
+		case r.URL.Path == base:
+			// Without the slash the mux would redirect to the host's root, outside our mount
+			r = r.Clone(r.Context())
+			r.URL.Path = base + "/"
+			r.URL.RawPath = ""
+			stripped.ServeHTTP(w, r)
+		case strings.HasPrefix(r.URL.Path, base+"/"):
+			stripped.ServeHTTP(w, r)
+		default:
+			next.ServeHTTP(w, r)
+		}
+	})
 }
 
 func (s *server) route(pattern string, handler func(http.ResponseWriter, *http.Request) error) {

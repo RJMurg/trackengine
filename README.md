@@ -36,6 +36,7 @@ Requires Go 1.27+.
 | `RATE_LIMIT_PER_MINUTE` | `120`   | Requests per minute per IP. `0` disables rate limiting                              |
 | `TRUST_PROXY`           | `false` | Number of proxies in front of TrackEngine (e.g. `1`), so rate limiting sees real IPs |
 | `UPSTREAM_TIMEOUT_MS`   | `10000` | Timeout for calls to the Irish Rail API                                             |
+| `BASE_PATH`             | `/trackengine` | Path the proxy mounts TrackEngine at, as Traefik forwards it unchanged. Also served at the root. Empty disables it |
 
 ## API
 

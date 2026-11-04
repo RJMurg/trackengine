@@ -11,6 +11,7 @@ import (
 	"os"
 	"os/signal"
 	"strconv"
+	"strings"
 	"syscall"
 	"time"
 
@@ -61,6 +62,20 @@ func healthcheck(port int) error {
 	return nil
 }
 
+// BASE_PATH defaults to where api.murga.cloud mounts us; set it empty to disable
+func envBasePath() (string, error) {
+	value, set := os.LookupEnv("BASE_PATH")
+	if !set {
+		return "/trackengine", nil
+	}
+
+	base := strings.TrimRight(value, "/")
+	if base != "" && !strings.HasPrefix(base, "/") {
+		return "", fmt.Errorf("BASE_PATH must start with '/', got '%s'", value)
+	}
+	return base, nil
+}
+
 func run() error {
 	port, err := envInt("PORT", 3555)
 	if err != nil {
@@ -84,11 +99,15 @@ func run() error {
 		return err
 	}
 	timeout := time.Duration(timeoutMs) * time.Millisecond
+	basePath, err := envBasePath()
+	if err != nil {
+		return err
+	}
 
 	client := irishrail.New(irishrail.Options{Timeout: timeout})
 	server := &http.Server{
 		Addr:              fmt.Sprintf(":%d", port),
-		Handler:           api.New(api.Options{Client: client, RateLimitPerMinute: rateLimit, TrustProxyHops: trustProxy}),
+		Handler:           api.New(api.Options{Client: client, RateLimitPerMinute: rateLimit, TrustProxyHops: trustProxy, BasePath: basePath}),
 		ReadHeaderTimeout: 5 * time.Second,
 		// A request can wait on two upstream calls in a row
 		WriteTimeout: 2*timeout + 5*time.Second,
